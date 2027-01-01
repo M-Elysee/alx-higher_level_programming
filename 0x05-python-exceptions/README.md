@@ -1,3 +1,54 @@
+# Exceptions
+
+Python functions that handle errors without stopping the program, or raise errors themselves.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-safe_print_list.py`](0-safe_print_list.py) | Prints part of a list, even if the list is shorter than expected |
+| [`1-safe_print_integer.py`](1-safe_print_integer.py) | Prints a value only if it is an integer |
+| [`2-safe_print_list_integers.py`](2-safe_print_list_integers.py) | Prints the integers of a list and skips other values |
+| [`3-safe_print_division.py`](3-safe_print_division.py) | Divides two numbers and always prints the result |
+| [`4-list_division.py`](4-list_division.py) | Divides the values of two lists and handles three kinds of errors |
+| [`5-raise_exception.py`](5-raise_exception.py) | Raises a `TypeError` |
+| [`6-raise_exception_msg.py`](6-raise_exception_msg.py) | Raises a `NameError` with a message |
+| [`100-safe_print_integer_err.py`](100-safe_print_integer_err.py) | Prints an integer, or writes the error to the error output |
+| [`101-safe_function.py`](101-safe_function.py) | Runs any function and reports its errors |
+| [`main.py`](main.py) | Test script for `1-safe_print_integer.py` |
+
+## Example
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+list_division = __import__('4-list_division').list_division
+print(list_division([10, 8, 'H'], [2, 0, 4], 4))"
+```
+
+```text
+division by 0
+wrong type
+out of range
+[5.0, 0, 0, 0]
+```
+
+Each error is reported and replaced by 0, and the function continues with the next pair.
+
+## Concepts practised
+
+- `try`, `except` and `finally`
+- Handling different errors in different ways
+- Raising errors with a message
+- Passing functions and their arguments to another function
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solution for some problems
 
 0. Safe list printing
@@ -98,3 +149,6 @@ Write a function that raises a name exception with a message.
 
 Prototype: def raise_exception_msg(message=""):
 You are not allowed to import any module;
+```
+
+</details>

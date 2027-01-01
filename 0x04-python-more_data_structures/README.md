@@ -1,3 +1,62 @@
+# Sets and Dictionaries
+
+Python functions that work with sets, dictionaries and lists, including `map` and `lambda`.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-square_matrix_simple.py`](0-square_matrix_simple.py) | Squares every number of a matrix |
+| [`1-search_replace.py`](1-search_replace.py) | Replaces a value in a new list |
+| [`2-uniq_add.py`](2-uniq_add.py) | Adds every different number of a list once |
+| [`3-common_elements.py`](3-common_elements.py) | Returns the values found in both sets |
+| [`4-only_diff_elements.py`](4-only_diff_elements.py) | Returns the values found in only one of two sets |
+| [`5-number_keys.py`](5-number_keys.py) | Counts the keys of a dictionary |
+| [`6-print_sorted_dictionary.py`](6-print_sorted_dictionary.py) | Prints a dictionary in the order of its keys |
+| [`7-update_dictionary.py`](7-update_dictionary.py) | Adds or changes a key |
+| [`8-simple_delete.py`](8-simple_delete.py) | Deletes a key if it exists |
+| [`9-multiply_by_2.py`](9-multiply_by_2.py) | Returns a new dictionary with doubled values |
+| [`10-best_score.py`](10-best_score.py) | Returns the key with the largest integer |
+| [`11-multiply_list_map.py`](11-multiply_list_map.py) | Multiplies every number of a list with `map` |
+| [`12-roman_to_int.py`](12-roman_to_int.py) | Converts a Roman numeral to an integer |
+| [`100-weight_average.py`](100-weight_average.py) | Calculates a weighted average |
+| [`101-square_matrix_map.py`](101-square_matrix_map.py) | Squares a matrix with `map` |
+| [`102-complex_delete.py`](102-complex_delete.py) | Deletes every key that has a certain value |
+| [`main.py`](main.py) | Test script for `102-complex_delete.py` |
+
+## Example
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+roman_to_int = __import__('12-roman_to_int').roman_to_int
+for numeral in ('IX', 'LXXXVII', 'MMXXIII'):
+    print(numeral, roman_to_int(numeral))"
+```
+
+```text
+IX 9
+LXXXVII 87
+MMXXIII 2023
+```
+
+The function adds the value of each letter. When a smaller value comes before a larger one, as in `IX`, it is subtracted.
+
+## Concepts practised
+
+- Set operations: common and different values
+- Reading, changing and deleting dictionary keys
+- List and dictionary comprehensions
+- `map` and `lambda`
+- Weighted averages
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solutions for (0x04. Python - More Data Structures: Set, Dictionary) project
 
 0. Squared simple
@@ -149,3 +208,6 @@ Create a function def roman_to_int(roman_string): that converts a Roman numeral 
 You can assume the number will be between 1 to 3999.
 def roman_to_int(roman_string) must return an integer
 If the roman_string is not a string or None, return 0
+```
+
+</details>

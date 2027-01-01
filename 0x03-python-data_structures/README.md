@@ -1,3 +1,59 @@
+# Lists and Tuples
+
+Python functions that read, change and create lists and tuples.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-print_list_integer.py`](0-print_list_integer.py) | Prints the integers of a list |
+| [`1-element_at.py`](1-element_at.py) | Returns the element at a position, or `None` if the position is not in the list |
+| [`2-replace_in_list.py`](2-replace_in_list.py) | Replaces an element of a list |
+| [`3-print_reversed_list_integer.py`](3-print_reversed_list_integer.py) | Sorts a list and prints it from largest to smallest |
+| [`4-new_in_list.py`](4-new_in_list.py) | Replaces an element in a copy of a list |
+| [`5-no_c.py`](5-no_c.py) | Removes every `c` and `C` from a string |
+| [`6-print_matrix_integer.py`](6-print_matrix_integer.py) | Prints a list of lists in rows |
+| [`7-add_tuple.py`](7-add_tuple.py) | Adds the first two values of two tuples |
+| [`8-multiple_returns.py`](8-multiple_returns.py) | Returns the length and first character of a string |
+| [`9-max_integer.py`](9-max_integer.py) | Finds the largest number in a list |
+| [`10-divisible_by_2.py`](10-divisible_by_2.py) | Shows which numbers in a list are even |
+| [`11-delete_at.py`](11-delete_at.py) | Deletes the element at a position |
+| [`12-switch.py`](12-switch.py) | Swaps the values of two variables |
+| [`main.py`](main.py) | Test script for `5-no_c.py` |
+
+## Example
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+new_in_list = __import__('4-new_in_list').new_in_list
+numbers = [1, 2, 3, 4, 5]
+print(new_in_list(numbers, 3, 9))
+print(numbers)"
+```
+
+```text
+[1, 2, 3, 9, 5]
+[1, 2, 3, 4, 5]
+```
+
+The function changes a copy, so the original list stays the same.
+
+## Concepts practised
+
+- Reading and changing list elements
+- Changing a list or working on a copy
+- Lists inside lists
+- Tuples and returning several values
+- List comprehensions
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My soutions of (0x03. Python - Data Structures: Lists, Tuples) project
 
 0. Print a list of integers
@@ -166,3 +222,6 @@ Write a function in C that checks if a singly linked list is a palindrome.
 Prototype: int is_palindrome(listint_t **head);
 Return: 0 if it is not a palindrome, 1 if it is a palindrome
 An empty list is considered a palindrome;
+```
+
+</details>

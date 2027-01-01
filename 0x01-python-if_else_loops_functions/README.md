@@ -1,3 +1,64 @@
+# Conditions, Loops and Functions
+
+Python scripts and functions that practise `if`, `for` and working with characters.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-positive_or_negative.py`](0-positive_or_negative.py) | Says whether a random number is positive, negative or zero |
+| [`1-last_digit.py`](1-last_digit.py) | Describes the last digit of a random number |
+| [`2-print_alphabet.py`](2-print_alphabet.py) | Prints the alphabet |
+| [`3-print_alphabt.py`](3-print_alphabt.py) | Prints the alphabet without `q` and `e` |
+| [`4-print_hexa.py`](4-print_hexa.py) | Prints 0 to 98 in decimal and hexadecimal |
+| [`5-print_comb2.py`](5-print_comb2.py) | Prints 00 to 99 |
+| [`6-print_comb3.py`](6-print_comb3.py) | Prints every pair of different digits once |
+| [`7-islower.py`](7-islower.py) | Checks whether a character is a lowercase letter |
+| [`8-uppercase.py`](8-uppercase.py) | Prints a string in uppercase |
+| [`9-print_last_digit.py`](9-print_last_digit.py) | Prints and returns the last digit of a number |
+| [`10-add.py`](10-add.py) | Adds two numbers |
+| [`11-pow.py`](11-pow.py) | Raises a number to a power |
+| [`12-fizzbuzz.py`](12-fizzbuzz.py) | Prints FizzBuzz from 1 to 100 |
+| [`100-print_tebahpla.py`](100-print_tebahpla.py) | Prints the alphabet backwards, switching between lowercase and uppercase |
+| [`101-remove_char_at.py`](101-remove_char_at.py) | Returns a string without the character at a position |
+| [`main.py`](main.py) | Test script for `7-islower.py` |
+
+## Examples
+
+```bash
+python3 100-print_tebahpla.py
+```
+
+```text
+zYxWvUtSrQpOnMlKjIhGfEdCbA
+```
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+uppercase = __import__('8-uppercase').uppercase
+uppercase('Best School 98')"
+```
+
+```text
+BEST SCHOOL 98
+```
+
+## Concepts practised
+
+- `if`, `elif` and `else`
+- `for` loops with `range`
+- Functions with parameters and return values
+- Character codes with `ord` and `chr`
+- Formatting numbers
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solution for (0x01. Python - if/else, loops, functions) project in alx
 
 0. Positive anything is better than negative nothing
@@ -183,3 +244,6 @@ Write a function in C that inserts a number into a sorted singly linked list.
 
 Prototype: listint_t *insert_node(listint_t **head, int number);
 Return: the address of the new node, or NULL if it failed
+```
+
+</details>

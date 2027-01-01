@@ -1,3 +1,60 @@
+# Classes and Objects
+
+A `Square` class that grows in seven steps, from an empty class to a square with a checked size and position.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-square.py`](0-square.py) | An empty class |
+| [`1-square.py`](1-square.py) | Adds a private size |
+| [`2-square.py`](2-square.py) | Checks the size |
+| [`3-square.py`](3-square.py) | Calculates the area |
+| [`4-square.py`](4-square.py) | Adds a property to read and change the size |
+| [`5-square.py`](5-square.py) | Prints the square with `#` |
+| [`6-square.py`](6-square.py) | Adds a position |
+| [`main.py`](main.py) | Test script for `6-square.py` |
+
+## Example
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+Square = __import__('6-square').Square
+square = Square(3, (2, 1))
+square.my_print()
+print(square.area())
+try:
+    square.size = -1
+except ValueError as error:
+    print(error)"
+```
+
+```text
+
+  ###
+  ###
+  ###
+9
+size must be >= 0
+```
+
+The position `(2, 1)` moves the square two spaces to the right and one line down.
+
+## Concepts practised
+
+- Classes, objects and methods
+- Private attributes
+- Reading and changing attributes through properties
+- Checking types and values
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 Problems to be solved
 
 0. My first square
@@ -94,3 +151,6 @@ Public instance method: def my_print(self): that prints in stdout the square wit
 if size is equal to 0, print an empty line
 position should be use by using space - Don’t fill lines by spaces when position[1] > 0
 You are not allowed to import any module
+```
+
+</details>

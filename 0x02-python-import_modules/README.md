@@ -1,3 +1,59 @@
+# Modules and Imports
+
+Python programs that use code from other files and read command-line arguments.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-add.py`](0-add.py) | Adds two numbers with a function from `add_0.py` |
+| [`1-calculation.py`](1-calculation.py) | Uses four functions from `calculator_1.py` |
+| [`2-args.py`](2-args.py) | Counts and lists the command-line arguments |
+| [`3-infinite_add.py`](3-infinite_add.py) | Adds all its arguments |
+| [`5-variable_load.py`](5-variable_load.py) | Prints a variable from `variable_load_5.py` |
+| [`100-my_calculator.py`](100-my_calculator.py) | A command-line calculator |
+| [`101-easy_print.py`](101-easy_print.py) | Prints a line with a function from `printing.py` |
+| [`103-fast_alphabet.py`](103-fast_alphabet.py) | Prints the uppercase alphabet with the `string` module |
+| [`add_0.py`](add_0.py) | Module with an addition function |
+| [`calculator_1.py`](calculator_1.py) | Module with functions to add, subtract, multiply and divide |
+| [`printing.py`](printing.py) | Module with a printing function |
+| [`variable_load_5.py`](variable_load_5.py) | Module with one variable |
+
+## Examples
+
+```bash
+python3 100-my_calculator.py 7 "*" 6
+```
+
+```text
+7 * 6 = 42
+```
+
+The quotation marks stop the shell from replacing `*` with file names. Division keeps only the whole number.
+
+```bash
+python3 2-args.py Hello World
+```
+
+```text
+2 arguments:
+1: Hello
+2: World
+```
+
+## Concepts practised
+
+- Importing functions and variables
+- Running code only when a file is started directly
+- Reading arguments with `sys.argv`
+- Checking input and ending with an exit status
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solutions for (0x02. Python - import & modules) project
 
 
@@ -78,3 +134,6 @@ Write a program that imports the variable a from the file variable_load_5.py and
 
 You are not allowed to use * for importing or __import__
 Your code should not be executed when imported
+```
+
+</details>

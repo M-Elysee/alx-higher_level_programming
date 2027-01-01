@@ -1,3 +1,63 @@
+# Hello, World
+
+First Python scripts: printing numbers and text, and working with parts of a string.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-run`](0-run) | Runs the Python file named in the variable `PYFILE` |
+| [`1-run_inline`](1-run_inline) | Runs the Python code stored in the variable `PYCODE` |
+| [`2-print.py`](2-print.py) | Prints a line with a quotation mark |
+| [`3-print_number.py`](3-print_number.py) | Prints an integer with an f-string |
+| [`4-print_float.py`](4-print_float.py) | Prints a number with two decimals |
+| [`5-print_string.py`](5-print_string.py) | Repeats a string and prints its first nine letters |
+| [`6-concat.py`](6-concat.py) | Joins two strings |
+| [`7-edges.py`](7-edges.py) | Prints the start, end and middle of a word |
+| [`8-concat_edges.py`](8-concat_edges.py) | Builds a new sentence from parts of a longer one |
+| [`9-easter_egg.py`](9-easter_egg.py) | Prints "The Zen of Python" |
+| [`10-linked_lists.c`](10-linked_lists.c) | C functions that print, extend and free a linked list |
+| [`10-main.c`](10-main.c) | Test program for finding a cycle in a linked list |
+| [`lists.h`](lists.h) | Header for the C files |
+| [`100-write.py`](100-write.py) | Writes a message to the error output and exits with status 1 |
+| [`101-compile`](101-compile) | Compiles the Python file named in `PYFILE` |
+| [`main.py`](main.py) | Small script for testing the shell scripts |
+
+## Examples
+
+```bash
+python3 7-edges.py
+```
+
+```text
+First 3 letters: Hol
+Last 2 letters: on
+Middle word: olberto
+```
+
+Run Python code from a variable:
+
+```bash
+PYCODE='print(6 * 7)' ./1-run_inline
+```
+
+```text
+42
+```
+
+## Concepts practised
+
+- Printing with f-strings
+- Slicing and joining strings
+- Standard output, error output and exit status
+- Running Python from shell scripts
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solutions for (0x00. Python - Hello, World) projects in alx program
 
 0. Run Python file
@@ -120,3 +180,6 @@ Prototype: int check_cycle(listint_t *list);
 Return: 0 if there is no cycle, 1 if there is a cycle
 Requirements:
 Only these functions are allowed: write, printf, putchar, puts, malloc, free
+```
+
+</details>
