@@ -1,3 +1,62 @@
+# More Classes and Objects
+
+A `Rectangle` class that grows in ten steps. Each file starts from the previous one and adds one feature.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-rectangle.py`](0-rectangle.py) | An empty class |
+| [`1-rectangle.py`](1-rectangle.py) | Adds a checked width and height |
+| [`2-rectangle.py`](2-rectangle.py) | Calculates the area and perimeter |
+| [`3-rectangle.py`](3-rectangle.py) | Prints the rectangle with `#` |
+| [`4-rectangle.py`](4-rectangle.py) | Adds a text form that can recreate the object |
+| [`5-rectangle.py`](5-rectangle.py) | Prints a message when an object is deleted |
+| [`6-rectangle.py`](6-rectangle.py) | Counts the objects |
+| [`7-rectangle.py`](7-rectangle.py) | Lets you change the printed symbol |
+| [`8-rectangle.py`](8-rectangle.py) | Compares two rectangles by area |
+| [`9-rectangle.py`](9-rectangle.py) | Creates a square from one size |
+
+## Example
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+Rectangle = __import__('9-rectangle').Rectangle
+rectangle = Rectangle(4, 2)
+square = Rectangle.square(3)
+print(rectangle)
+print(repr(rectangle), rectangle.area(), rectangle.perimeter())
+print(Rectangle.number_of_instances)
+print(repr(Rectangle.bigger_or_equal(rectangle, square)))"
+```
+
+```text
+####
+####
+Rectangle(4, 2) 8 12
+2
+Rectangle(3, 3)
+Bye rectangle...
+Bye rectangle...
+```
+
+The last two lines appear when the program ends and Python deletes the two objects.
+
+## Concepts practised
+
+- Properties that check new values
+- `__str__` and `__repr__`
+- `__del__` and counting objects
+- Class attributes, class methods and static methods
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 Solutions for (0x08. Python - More Classes and Objects) challenges
 
 0. Simple rectangle
@@ -262,3 +321,6 @@ rect_2 must be an instance of Rectangle, otherwise raise a TypeError exception w
 Returns rect_1 if both have the same area value
 Class method def square(cls, size=0): that returns a new Rectangle instance with width == height == size
 You are not allowed to import any module
+```
+
+</details>

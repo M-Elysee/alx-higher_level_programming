@@ -1,3 +1,63 @@
+# Network: HTTP Requests with Python
+
+Python scripts that send HTTP requests and read the responses. The same tasks are solved first with `urllib` and then with `requests`.
+
+## Files
+
+| Task | With `urllib` | With `requests` |
+| --- | --- | --- |
+| Show a status page | [`0-hbtn_status.py`](0-hbtn_status.py) | [`4-hbtn_status.py`](4-hbtn_status.py) |
+| Show the `X-Request-Id` header | [`1-hbtn_header.py`](1-hbtn_header.py) | [`5-hbtn_header.py`](5-hbtn_header.py) |
+| Send an email address with POST | [`2-post_email.py`](2-post_email.py) | [`6-post_email.py`](6-post_email.py) |
+| Show a page or its error code | [`3-error_code.py`](3-error_code.py) | [`7-error_code.py`](7-error_code.py) |
+
+Three more scripts use `requests` to work with JSON:
+
+| File | Purpose |
+| --- | --- |
+| [`8-json_api.py`](8-json_api.py) | Searches for a user in a local practice API |
+| [`10-my_github.py`](10-my_github.py) | Shows the id of a GitHub account |
+| [`100-github_commits.py`](100-github_commits.py) | Lists up to ten recent commits of a GitHub repository |
+
+## Example
+
+Scripts 4 to 8, 10 and 100 need the `requests` package. This example starts a small local server, asks for a page that doesn't exist, and stops the server:
+
+```bash
+python3 -m http.server 8000 --bind 127.0.0.1 > /dev/null 2>&1 &
+sleep 2
+python3 3-error_code.py http://127.0.0.1:8000/missing
+python3 7-error_code.py http://127.0.0.1:8000/missing
+kill $!
+```
+
+```text
+Error code: 404
+Error code: 404
+```
+
+List the recent commits of a repository, with the repository name first and the owner second:
+
+```sh
+python3 100-github_commits.py Hello-World octocat
+```
+
+`0-hbtn_status.py` and `4-hbtn_status.py` use a school address that could not be reached in January 2027. `10-my_github.py` takes a user name and a personal access token. Keep the token private and never save it in a file of the repository.
+
+## Concepts practised
+
+- GET and POST requests
+- Response headers and status codes
+- Handling HTTP errors
+- Reading JSON responses
+- Signing in to an API
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solution for (0x11. Python - Network #1) challenge
 
 0. What's my status? #0
@@ -122,3 +182,6 @@ The second argument will be the owner name
 You must use the packages requests and sys
 You are not allowed to import packages other than requests and sys
 You don’t need to check arguments passed to the script (number or type)
+```
+
+</details>

@@ -1,3 +1,73 @@
+# Inheritance
+
+Python classes that inherit from other classes, and functions that check how objects and classes are related.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-lookup.py`](0-lookup.py) | Lists the attributes and methods of an object |
+| [`1-my_list.py`](1-my_list.py) | A list that can print itself in sorted order |
+| [`2-is_same_class.py`](2-is_same_class.py) | Checks if an object is exactly of one class |
+| [`3-is_kind_of_class.py`](3-is_kind_of_class.py) | Checks if an object is of a class or of a class that inherits from it |
+| [`4-inherits_from.py`](4-inherits_from.py) | Checks if the class of an object inherits from another class |
+| [`5-base_geometry.py`](5-base_geometry.py) | An empty `BaseGeometry` class |
+| [`6-base_geometry.py`](6-base_geometry.py) | Adds an `area` method that raises an error until a subclass defines it |
+| [`7-base_geometry.py`](7-base_geometry.py) | Adds a check for positive integers |
+| [`8-rectangle.py`](8-rectangle.py) | A `Rectangle` that inherits from `BaseGeometry` |
+| [`9-rectangle.py`](9-rectangle.py) | Adds the area and a description |
+| [`10-square.py`](10-square.py) | A `Square` that inherits from `Rectangle` |
+| [`11-square.py`](11-square.py) | Adds its own description |
+| [`100-my_int.py`](100-my_int.py) | An integer with `==` and `!=` swapped |
+| [`101-add_attribute.py`](101-add_attribute.py) | Adds an attribute to an object if possible |
+| [`main.py`](main.py) | Test script for `6-base_geometry.py` |
+| [`tests/1-my_list.txt`](tests/1-my_list.txt) | Test file for `1-my_list.py`, still empty |
+
+## How the shapes are related
+
+```mermaid
+flowchart BT
+    R["Rectangle"] --> B["BaseGeometry"]
+    S["Square"] --> R
+```
+
+Each arrow points to the class that is inherited from. `BaseGeometry` checks the sizes, `Rectangle` calculates the area, and `Square` needs only one size.
+
+## Example
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+Square = __import__('11-square').Square
+square = Square(13)
+print(square)
+print(square.area())
+try:
+    Square(0)
+except ValueError as error:
+    print(error)"
+```
+
+```text
+[Square] 13/13
+169
+size must be greater than 0
+```
+
+## Concepts practised
+
+- Inheriting from built-in and custom classes
+- Replacing methods in a subclass
+- Calling the parent class with `super()`
+- `isinstance`, `issubclass` and `type`
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solution for (0x0A. Python - Inheritance) challenges
 
 0. Lookup
@@ -121,3 +191,6 @@ size must be private. No getter or setter
 size must be a positive integer, validated by integer_validator
 the area() method must be implemented
 print() should print, and str() should return, the square description: [Square] <width>/<height>
+```
+
+</details>

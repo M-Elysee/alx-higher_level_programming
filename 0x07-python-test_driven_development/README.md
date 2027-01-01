@@ -1,3 +1,77 @@
+# Test-driven Development
+
+Python functions with their tests. Five functions are tested with `doctest` and one with `unittest`.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-add_integer.py`](0-add_integer.py) | Adds two numbers as integers |
+| [`2-matrix_divided.py`](2-matrix_divided.py) | Divides every number of a matrix |
+| [`3-say_my_name.py`](3-say_my_name.py) | Prints a first and last name |
+| [`4-print_square.py`](4-print_square.py) | Prints a square with `#` |
+| [`5-text_indentation.py`](5-text_indentation.py) | Prints a text with an empty line after each `.`, `?` and `:` |
+| [`6-max_integer.py`](6-max_integer.py) | Returns the largest value of a list; this is the function to test in exercise 5 |
+| [`main.py`](main.py) | Short script that calls `max_integer` |
+| [`tests/0-add_integer.txt`](tests/0-add_integer.txt) | Doctests for `add_integer` |
+| [`tests/2-matrix_divided.txt`](tests/2-matrix_divided.txt) | Doctests for `matrix_divided` |
+| [`tests/3-say_my_name.txt`](tests/3-say_my_name.txt) | Doctests for `say_my_name` |
+| [`tests/4-print_square.txt`](tests/4-print_square.txt) | Doctests for `print_square` |
+| [`tests/5-test_indentation.txt`](tests/5-test_indentation.txt) | Doctests for `text_indentation` |
+| [`tests/6-max_integer_test.py`](tests/6-max_integer_test.py) | Ten unit tests for `max_integer` |
+
+## Run the tests
+
+Run these commands from this folder:
+
+```sh
+python3 -m doctest tests/*.txt
+python3 -m unittest tests.6-max_integer_test
+```
+
+`doctest` prints nothing when every test passes. `unittest` prints the number of tests and `OK`.
+
+A doctest is written like a Python session. This one is from [`tests/0-add_integer.txt`](tests/0-add_integer.txt):
+
+```text
+>>> add_integer(5, 4)
+9
+```
+
+`doctest` runs the line after `>>>` and compares the result with the line below it.
+
+## Example
+
+The file names start with a number, so a normal `import` doesn't work. `__import__` loads them by name:
+
+```bash
+python3 -c "
+add_integer = __import__('0-add_integer').add_integer
+print(add_integer(5.2, 4))
+try:
+    add_integer('5', 4)
+except TypeError as error:
+    print(error)"
+```
+
+```text
+9
+a must be an integer
+```
+
+## Concepts practised
+
+- Writing tests with `doctest` and `unittest`
+- Testing normal values, empty values and wrong types
+- Checking arguments and raising clear errors
+- Documenting modules and functions
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 Solution for different (0x07. Python - Test-driven development) challenges
 
 0. Integers addition
@@ -71,3 +145,6 @@ Your test file should be python files (extension: .py)
 Your test file should be executed by using this command: python3 -m unittest tests.6-max_integer_test
 All tests you make must be passable by the function below
 We strongly encourage you to work together on test cases, so that you don’t miss any edge case;
+```
+
+</details>

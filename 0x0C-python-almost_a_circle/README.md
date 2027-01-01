@@ -1,3 +1,94 @@
+# Almost a Circle
+
+A small Python package with `Rectangle` and `Square` classes. Objects can be checked, printed, updated, and saved to JSON or CSV files. The package has 332 unit tests.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`models/base.py`](models/base.py) | `Base`: gives each object an id, and saves and loads objects |
+| [`models/rectangle.py`](models/rectangle.py) | `Rectangle`: size, position, area and printing |
+| [`models/square.py`](models/square.py) | `Square`: a rectangle with one size |
+| [`models/__init__.py`](models/__init__.py) | Makes `models` a package |
+| [`tests/test_models/test_base.py`](tests/test_models/test_base.py) | Tests for `Base` |
+| [`tests/test_models/test_rectangle.py`](tests/test_models/test_rectangle.py) | Tests for `Rectangle` |
+| [`tests/test_models/test_square.py`](tests/test_models/test_square.py) | Tests for `Square` |
+| [`tests/test_models/__init__.py`](tests/test_models/__init__.py) | Makes the test folder a package |
+
+## How the classes are related
+
+```mermaid
+flowchart BT
+    R["Rectangle: width, height, x, y"] --> B["Base: id, JSON, CSV"]
+    S["Square: size"] --> R
+```
+
+Each arrow points to the class that is inherited from.
+
+## Examples
+
+Run these commands from this folder.
+
+Print a rectangle two spaces to the right and one line down:
+
+```bash
+python3 -c "
+from models.rectangle import Rectangle
+rectangle = Rectangle(3, 2, 2, 1)
+rectangle.display()
+print(rectangle)
+print(rectangle.area())"
+```
+
+```text
+
+  ###
+  ###
+[Rectangle] (1) 2/1 - 3/2
+6
+```
+
+The description shows the id, then `x/y`, then `width/height`.
+
+Save a square to `Square.json` and load it again:
+
+```bash
+python3 -c "
+from models.square import Square
+Square.save_to_file([Square(4, 1, 2, 7)])
+print(open('Square.json').read())
+for square in Square.load_from_file():
+    print(square)"
+```
+
+```text
+[{"id": 7, "x": 1, "size": 4, "y": 2}]
+[Square] (7) 1/2 - 4
+```
+
+## Run the tests
+
+```sh
+python3 -m unittest discover tests
+```
+
+All 332 tests passed with Python 3.8.
+
+## Concepts practised
+
+- Classes that share code through inheritance
+- Checking values in property setters
+- `*args` and `**kwargs`
+- Class methods and static methods
+- Saving and loading JSON and CSV files
+- Unit tests with `unittest`
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solution for (0x0C. Python - Almost a circle) challenge
 
 0. If it's not tested it doesn't work
@@ -246,4 +337,6 @@ You must use the Turtle graphics module
 To install it: sudo apt-get install python3-tk
 To make the GUI available outside your vagrant machine, add this line in your Vagrantfile: config.ssh.forward_x11 = true
 No constraints for color, shape etc… be creative!
+```
 
+</details>
