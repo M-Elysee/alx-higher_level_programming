@@ -1,3 +1,70 @@
+# SQL Introduction
+
+MySQL scripts that create a database and its tables, then add, read, change and delete rows.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-list_databases.sql`](0-list_databases.sql) | Lists all databases |
+| [`1-create_database_if_missing.sql`](1-create_database_if_missing.sql) | Creates the database `hbtn_0c_0` |
+| [`2-remove_database.sql`](2-remove_database.sql) | Deletes the database `hbtn_0c_0` |
+| [`3-list_tables.sql`](3-list_tables.sql) | Lists the tables of a database |
+| [`4-first_table.sql`](4-first_table.sql) | Creates `first_table` |
+| [`5-full_table.sql`](5-full_table.sql) | Shows how `first_table` was created |
+| [`6-list_values.sql`](6-list_values.sql) | Lists all rows of `first_table` |
+| [`7-insert_value.sql`](7-insert_value.sql) | Adds a row |
+| [`8-count_89.sql`](8-count_89.sql) | Counts the rows with id 89 |
+| [`9-full_creation.sql`](9-full_creation.sql) | Creates `second_table` with four rows |
+| [`10-top_score.sql`](10-top_score.sql) | Lists scores and names, highest score first |
+| [`11-best_score.sql`](11-best_score.sql) | Lists the scores of 10 or more |
+| [`12-no_cheating.sql`](12-no_cheating.sql) | Changes Bob's score to 10 |
+| [`13-change_class.sql`](13-change_class.sql) | Deletes the rows with a score of 5 or less |
+| [`14-average.sql`](14-average.sql) | Calculates the average score |
+| [`15-groups.sql`](15-groups.sql) | Counts how many rows have each score |
+| [`16-no_link.sql`](16-no_link.sql) | Lists only the rows that have a name |
+
+## Example
+
+The scripts need a MySQL server. They were checked with MySQL 8.0. Each command asks for your MySQL password.
+
+Create the database and a table with four rows:
+
+```sh
+mysql -u your_user -p < 1-create_database_if_missing.sql
+mysql -u your_user -p hbtn_0c_0 < 9-full_creation.sql
+```
+
+List the scores:
+
+```bash
+mysql -u your_user -p hbtn_0c_0 < 10-top_score.sql
+```
+
+```text
+score	name
+14	Bob
+10	John
+8	George
+3	Alex
+```
+
+The database name comes after `-p`, except for scripts 0, 1 and 2, which work on the whole server. Script 2 deletes `hbtn_0c_0` and everything in it.
+
+## Concepts practised
+
+- Creating and deleting databases and tables
+- `SELECT`, `INSERT`, `UPDATE` and `DELETE`
+- Filtering and sorting rows
+- Counting, averaging and grouping
+- Rows without a value (`NULL`)
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solutions for "0x0D. SQL - Introduction" challenges
 
 0. List databases
@@ -168,4 +235,6 @@ Results should display the score and the name (in this order)
 Records should be listed by descending score
 The database name will be passed as an argument to the mysql command
 In this example, new data have been added to the table second_table.
+```
 
+</details>

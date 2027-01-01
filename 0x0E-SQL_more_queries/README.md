@@ -1,3 +1,91 @@
+# More SQL Queries
+
+MySQL scripts for user accounts, table rules, and queries that combine several tables.
+
+## Files
+
+### Users and table rules
+
+| File | Purpose |
+| --- | --- |
+| [`0-privileges.sql`](0-privileges.sql) | Shows what two users are allowed to do |
+| [`1-create_user.sql`](1-create_user.sql) | Creates a user with all privileges |
+| [`2-create_read_user.sql`](2-create_read_user.sql) | Creates a database and a user who can only read it |
+| [`3-force_name.sql`](3-force_name.sql) | Creates a table where the name is required |
+| [`4-never_empty.sql`](4-never_empty.sql) | Creates a table where the id is 1 by default |
+| [`5-unique_id.sql`](5-unique_id.sql) | Creates a table where each id must be different |
+
+### States and cities
+
+| File | Purpose |
+| --- | --- |
+| [`6-states.sql`](6-states.sql) | Creates the `states` table |
+| [`7-cities.sql`](7-cities.sql) | Creates the `cities` table, linked to `states` |
+| [`8-cities_of_california_subquery.sql`](8-cities_of_california_subquery.sql) | Lists the cities of California with a query inside a query |
+| [`9-cities_by_state_join.sql`](9-cities_by_state_join.sql) | Lists each city with its state |
+
+### TV shows
+
+| File | Purpose |
+| --- | --- |
+| [`10-genre_id_by_show.sql`](10-genre_id_by_show.sql) | Lists the shows that have a genre |
+| [`11-genre_id_all_shows.sql`](11-genre_id_all_shows.sql) | Lists all shows, with or without a genre |
+| [`12-no_genre.sql`](12-no_genre.sql) | Lists the shows without a genre |
+| [`13-count_shows_by_genre.sql`](13-count_shows_by_genre.sql) | Counts the shows of each genre |
+| [`14-my_genres.sql`](14-my_genres.sql) | Lists the genres of Dexter |
+| [`15-comedy_only.sql`](15-comedy_only.sql) | Lists the comedy shows |
+| [`16-shows_by_genre.sql`](16-shows_by_genre.sql) | Lists each show with the names of its genres |
+| [`102-rating_shows.sql`](102-rating_shows.sql) | Lists the shows by the sum of their ratings |
+
+## Example
+
+The scripts need a MySQL server. They were checked with MySQL 8.0. Each command asks for your MySQL password.
+
+Create the tables and add a few rows:
+
+```sh
+mysql -u your_user -p < 6-states.sql
+mysql -u your_user -p < 7-cities.sql
+mysql -u your_user -p hbtn_0d_usa -e "
+INSERT INTO states (name) VALUES ('California'), ('Texas');
+INSERT INTO cities (state_id, name) VALUES (1, 'San Jose'), (2, 'Dallas');"
+```
+
+List each city with its state:
+
+```bash
+mysql -u your_user -p hbtn_0d_usa < 9-cities_by_state_join.sql
+```
+
+```text
+id	name	name
+1	San Jose	California
+2	Dallas	Texas
+```
+
+The TV show scripts need the practice databases from the course, which are not in this folder.
+
+Use scripts 1 and 2 only on a practice server. The user names and passwords come from the exercise and are visible in the files.
+
+## Two kinds of join
+
+Scripts 10 and 11 read the same tables. Script 10 uses `INNER JOIN` and shows only the shows that have a genre. Script 11 uses `LEFT JOIN` and keeps every show. When a show has no genre, MySQL prints `NULL`.
+
+## Concepts practised
+
+- Creating users and giving them privileges
+- Required, default and unique values
+- Primary keys and foreign keys
+- Queries inside queries
+- Joining two or three tables
+- Grouping and adding up values
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solution for "0x0E. SQL - More queries" challenges
 
 0. My privileges!
@@ -205,3 +293,6 @@ Each record should display: tv_shows.title - tv_genres.name
 Results must be sorted in ascending order by the show title and genre name
 You can use only one SELECT statement
 The database name will be passed as an argument of the mysql command
+```
+
+</details>

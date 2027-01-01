@@ -1,3 +1,70 @@
+# JavaScript Warm-up
+
+First JavaScript programs for Node.js: printing, arguments, conditions, loops, functions and modules.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`0-javascript_is_amazing.js`](0-javascript_is_amazing.js) | Prints a constant |
+| [`1-multi_languages.js`](1-multi_languages.js) | Prints three lines |
+| [`2-arguments.js`](2-arguments.js) | Tells if it received no, one or several arguments |
+| [`3-value_argument.js`](3-value_argument.js) | Prints the first argument |
+| [`4-concat.js`](4-concat.js) | Joins two arguments with "is" |
+| [`5-to_integer.js`](5-to_integer.js) | Converts an argument to an integer |
+| [`6-multi_languages_loop.js`](6-multi_languages_loop.js) | Prints three lines with a loop |
+| [`7-multi_c.js`](7-multi_c.js) | Prints a line several times |
+| [`8-square.js`](8-square.js) | Prints a square with `X` |
+| [`9-add.js`](9-add.js) | Adds two integers |
+| [`10-factorial.js`](10-factorial.js) | Calculates a factorial with recursion |
+| [`11-second_biggest.js`](11-second_biggest.js) | Looks for the second largest number in the arguments |
+| [`12-object.js`](12-object.js) | Changes a value in an object |
+| [`13-add.js`](13-add.js) | Exports an `add` function |
+| [`13-main.js`](13-main.js) | Test script for `13-add.js` |
+| [`100-let_me_const.js`](100-let_me_const.js) | Changes a global variable of another file |
+| [`100-main.js`](100-main.js) | Test script for `100-let_me_const.js` |
+
+## Examples
+
+The scripts were checked with Node.js 20.
+
+```bash
+node 8-square.js 3
+node 10-factorial.js 5
+```
+
+```text
+XXX
+XXX
+XXX
+120
+```
+
+[`13-main.js`](13-main.js) loads the function from [`13-add.js`](13-add.js) and adds 3 and 5:
+
+```bash
+node 13-main.js
+```
+
+```text
+8
+```
+
+## Concepts practised
+
+- Constants and variables
+- Reading command-line arguments
+- Conditions and loops
+- Functions and recursion
+- Objects
+- Sharing code between files with `require`
+
+## Exercise descriptions
+
+<details>
+<summary>Show the original text</summary>
+
+```text
 My solution for (0x12. JavaScript - Warm up) challenge
 
 0. First constant, first print
@@ -158,3 +225,6 @@ Write a function that returns the addition of 2 integers.
 The function must be visible from outside
 The name of the function must be add
 You are not allowed to use var
+```
+
+</details>
